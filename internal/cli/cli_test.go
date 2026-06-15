@@ -171,6 +171,10 @@ func TestResolveAPIOperation_DokuUsesGeneratedAliasAndManualFallback(t *testing.
 			}
 		})
 	}
+
+	if _, ok := resolveAPIOperation(domain.ProviderDoku, "payment"); ok {
+		t.Fatal("operation \"payment\" should not resolve for doku anymore because aliases are now unique")
+	}
 }
 
 func TestWebhookForwardCLI(t *testing.T) {
