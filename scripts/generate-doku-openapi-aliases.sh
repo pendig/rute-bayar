@@ -159,9 +159,6 @@ for (const [rawPath, methods] of Object.entries(spec.paths || {})) {
 		if (normalizedPathSegments.length <= 1) {
 			continue;
 		}
-		if (normalizedPathSegments[0].startsWith('{') && normalizedPathSegments[0].endsWith('}')) {
-			continue;
-		}
 
 		const method = rawMethod.toUpperCase();
 		if (!method) {
@@ -195,3 +192,7 @@ output += '}\n';
 fs.writeFileSync(outPath, output);
 console.log(`wrote ${outPath}`);
 NODE
+
+if command -v gofmt >/dev/null 2>&1; then
+	gofmt -w "$OUT_PATH"
+fi
