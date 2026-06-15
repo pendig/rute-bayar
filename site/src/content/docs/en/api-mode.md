@@ -2,7 +2,7 @@
 title: CLI API mode
 description: Call official provider endpoints directly from rutebayar for debugging, experiments, and operations that do not have dedicated adapters yet.
 lang: en
-order: 3
+order: 4
 ---
 
 `rutebayar api <provider>` is raw API mode. It calls official provider endpoints from the same CLI surface and uses credentials already onboarded into Rute Bayar.
@@ -19,8 +19,8 @@ Use this mode when you need to:
 Onboard the provider first so auth headers can be filled automatically:
 
 ```bash
-rutebayar onboard midtrans --environment sandbox
-rutebayar onboard xendit --environment sandbox
+rutebayar onboard midtrans --merchant-id "$MIDTRANS_MERCHANT_ID" --client-key "$MIDTRANS_CLIENT_KEY" --server-key "$MIDTRANS_SERVER_KEY" --environment sandbox
+rutebayar onboard xendit --secret-key "$XENDIT_SECRET_KEY" --environment sandbox
 rutebayar onboard doku --client-id "$DOKU_CLIENT_ID" --secret-key "$DOKU_SECRET_KEY" --environment sandbox
 rutebayar onboard ipaymu --va "$IPAYMU_VA" --api-key "$IPAYMU_API_KEY" --environment sandbox
 rutebayar provider accounts

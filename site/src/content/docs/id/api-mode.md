@@ -2,7 +2,7 @@
 title: CLI API mode
 description: Panggil endpoint resmi provider langsung dari rutebayar untuk debugging, eksperimen, dan operasi yang belum punya adapter khusus.
 lang: id
-order: 3
+order: 4
 ---
 
 `rutebayar api <provider>` adalah mode raw API untuk memanggil endpoint resmi provider dari CLI yang sama dengan kredensial onboarding Rute Bayar.
@@ -19,8 +19,8 @@ Gunakan mode ini saat kamu perlu:
 Onboard provider dulu agar header auth otomatis terisi:
 
 ```bash
-rutebayar onboard midtrans --environment sandbox
-rutebayar onboard xendit --environment sandbox
+rutebayar onboard midtrans --merchant-id "$MIDTRANS_MERCHANT_ID" --client-key "$MIDTRANS_CLIENT_KEY" --server-key "$MIDTRANS_SERVER_KEY" --environment sandbox
+rutebayar onboard xendit --secret-key "$XENDIT_SECRET_KEY" --environment sandbox
 rutebayar onboard doku --client-id "$DOKU_CLIENT_ID" --secret-key "$DOKU_SECRET_KEY" --environment sandbox
 rutebayar onboard ipaymu --va "$IPAYMU_VA" --api-key "$IPAYMU_API_KEY" --environment sandbox
 rutebayar provider accounts
