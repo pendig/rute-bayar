@@ -81,6 +81,17 @@ Untuk memperbarui alias operasi Xendit dari Postman collection, jalankan:
   internal/cli/xendit_openapi_aliases_generated.go
 ```
 
+Untuk memperbarui alias operasi DOKU dari Postman collection resmi, jalankan:
+
+```bash
+./scripts/convert-doku-postman-to-openapi.sh \
+  docs/apis/doku-openapi-from-postman.json \
+  /path/doku-postman-collection.json
+./scripts/generate-doku-openapi-aliases.sh \
+  docs/apis/doku-openapi-from-postman.json \
+  internal/cli/doku_openapi_aliases_generated.go
+```
+
 Contoh:
 
 ```bash
