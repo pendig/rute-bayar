@@ -5,14 +5,14 @@ lang: id
 order: 3
 ---
 
-`rutebayar api <provider>` adalah mode raw API untuk memanggil endpoint resmi provider dari CLI yang sama dengan credential onboarding Rute Bayar.
+`rutebayar api <provider>` adalah mode raw API untuk memanggil endpoint resmi provider dari CLI yang sama dengan kredensial onboarding Rute Bayar.
 
 Gunakan mode ini saat kamu perlu:
 
 - mengecek response provider sebelum menambah fitur adapter;
 - debugging payload, header, atau query tertentu;
 - menjalankan endpoint resmi yang belum punya command khusus seperti `pay create/status`;
-- membandingkan behavior sandbox dan production dengan credential yang sudah tersimpan.
+- membandingkan perilaku sandbox dan production dengan kredensial yang sudah tersimpan.
 
 ## Prasyarat
 
@@ -26,13 +26,13 @@ rutebayar onboard ipaymu --va "$IPAYMU_VA" --api-key "$IPAYMU_API_KEY" --environ
 rutebayar provider accounts
 ```
 
-Pakai environment yang sama dengan credential:
+Pakai environment yang sama dengan kredensial:
 
 ```bash
 rutebayar api midtrans --environment sandbox --operation status --path-param order_id=rb-demo-001
 ```
 
-## Bentuk command
+## Struktur Command
 
 ```bash
 rutebayar api <provider> \
@@ -85,14 +85,14 @@ rutebayar api doku --operation order-status --path-param invoice_number_or_reque
 rutebayar api doku --operation post-direct-debit-v1-token --method POST --body '<doku_direct_debit_payload_json>'
 ```
 
-iPaymu channel dan transaksi:
+Kanal dan transaksi iPaymu:
 
 ```bash
 rutebayar api ipaymu --operation payment-channels --method GET
 rutebayar api ipaymu --operation transaction --method POST --body '<ipaymu_transaction_payload_json>'
 ```
 
-## Mapping cepat
+## Pemetaan Cepat
 
 | Provider | Operation | Method | Path |
 | - | - | - | - |
@@ -110,9 +110,9 @@ rutebayar api ipaymu --operation transaction --method POST --body '<ipaymu_trans
 
 ## Troubleshooting
 
-- `401` atau `403`: cek credential, environment, dan base URL.
+- `401` atau `403`: cek kredensial, environment, dan base URL.
 - `400`: payload belum memenuhi schema provider.
-- `invalid_signature` atau `invalid_client_id`: biasanya credential DOKU, timestamp, base URL, atau body JSON tidak cocok.
+- `invalid_signature` atau `invalid_client_id`: biasanya kredensial DOKU, timestamp, base URL, atau body JSON tidak cocok.
 - Operation tidak ditemukan: jalankan `rutebayar api <provider> --help`, atau pakai `--path`.
 - Endpoint berhasil tapi status transaksi belum berubah: cek lifecycle provider; mode API hanya memanggil endpoint resmi, bukan memaksa status payment lokal.
 
