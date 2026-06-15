@@ -59,10 +59,19 @@ rutebayar api doku --operation order-status --path-param invoice_number_or_reque
 rutebayar api ipaymu --operation payment-channels --method GET
 ```
 
+Lihat daftar operation lengkap dengan:
+
+```bash
+rutebayar api doku --help
+rutebayar api xendit --help
+rutebayar api midtrans --help
+```
+
 Notes:
 
 - If `--operation` has no match, call manually using `--path`.
 - This mode complements, not replaces, `pay create/status`.
+- Quick checks: `401/403` biasanya credential/environment mismatch, `400` biasanya payload not valid, dan `invalid_signature` biasanya masalah tanda tangan/notifikasi DOKU.
 
 Provider roadmap:
 

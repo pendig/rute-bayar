@@ -103,6 +103,13 @@ Experimental: panggil API resmi provider langsung dari CLI:
 ./bin/rutebayar api ipaymu --path /api/v2/payment-channels --method GET
 ```
 
+Untuk cek daftar operation cepat:
+
+```bash
+./bin/rutebayar api --help
+./bin/rutebayar api doku --help
+```
+
 ### Catatan API mode per-provider (hasil smoke test)
 
 Semua provider di mode `api` memakai credential yang tersimpan pada `provider accounts`:
@@ -143,6 +150,12 @@ Contoh:
 ./bin/rutebayar api doku --operation order-status --path-param invoice_number_or_request_id=RB-INV-001
 ./bin/rutebayar api ipaymu --operation payment-channels --method GET
 ```
+
+Jika perlu troubleshooting cepat:
+
+- `401/403`: periksa `provider accounts` dan `--environment` harus sesuai credentials.
+- `400` saat API Mode: biasanya payload/field yang wajib belum sesuai atau credential/header belum lengkap.
+- `invalid_client_id / invalid_signature`: untuk DOKU biasanya karena credential salah, base-url salah, atau `--base-url` environment mismatch.
 
 Untuk Midtrans, operasi `api` juga mencakup alias yang dihasilkan dari file konversi Postman. Jika ingin regenerate, run:
 
