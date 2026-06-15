@@ -74,6 +74,11 @@ function maybeSingularize(value) {
 	return value.slice(0, -1);
 }
 
+function isSnapRelatedPath(segments) {
+	const lowered = segments.map((segment) => String(segment || '').toLowerCase());
+	return lowered.some((segment) => segment.includes('snap'));
+}
+
 function buildAliases(path, method) {
 	const normalized = String(path || '').split('?')[0].trim();
 	if (!normalized) {
@@ -136,6 +141,7 @@ function buildAliases(path, method) {
 	return [...new Set(Array.from(aliases))];
 }
 
+const aliasTargets = new Map();
 const generated = new Map();
 for (const [rawPath, methods] of Object.entries(spec.paths || {})) {
 	if (typeof methods !== 'object' || methods === null) {
@@ -162,17 +168,41 @@ for (const [rawPath, methods] of Object.entries(spec.paths || {})) {
 			continue;
 		}
 
+		if (isSnapRelatedPath(normalizedPathSegments)) {
+			continue;
+		}
+
 		const method = rawMethod.toUpperCase();
 		if (!method) {
 			continue;
 		}
 
+		const methodPathKey = `${method} ${rawPath}`;
 		for (const alias of buildAliases(rawPath, method)) {
-			if (!alias || generated.has(alias)) {
+			if (!alias) {
 				continue;
 			}
-			generated.set(alias, { method, path: rawPath });
+
+			const existing = aliasTargets.get(alias);
+			if (!existing) {
+				aliasTargets.set(alias, new Set([methodPathKey]));
+				continue;
+			}
+			existing.add(methodPathKey);
 		}
+	}
+}
+
+for (const [alias, entries] of aliasTargets.entries()) {
+	if (entries.size !== 1) {
+		continue;
+	}
+
+	for (const methodPath of entries.values()) {
+		const separatorIndex = methodPath.indexOf(' ');
+		const method = methodPath.slice(0, separatorIndex);
+		const path = methodPath.slice(separatorIndex + 1);
+		generated.set(alias, { method, path });
 	}
 }
 

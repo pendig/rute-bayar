@@ -152,7 +152,7 @@ func TestResolveAPIOperation_DokuUsesGeneratedAliasAndManualFallback(t *testing.
 		{name: "manual checkout", operation: "checkout", method: http.MethodPost, path: "/checkout/v1/payment"},
 		{name: "manual status alias", operation: "status", method: http.MethodGet, path: "/orders/v1/status/{invoice_number_or_request_id}"},
 		{name: "generated checkout-payment", operation: "checkout-payment", method: http.MethodPost, path: "/checkout/v1/payment"},
-		{name: "generated payment", operation: "payment", method: http.MethodPost, path: "/checkout/v1/payment"},
+		{name: "generated checkout-v1-payment", operation: "checkout-v1-payment", method: http.MethodPost, path: "/checkout/v1/payment"},
 	}
 
 	for _, tc := range tests {
