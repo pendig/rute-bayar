@@ -156,6 +156,8 @@ for (const [rawPath, methods] of Object.entries(spec.paths || {})) {
 		const normalizedPathSegments = String(rawPath)
 			.split('/')
 			.filter((segment) => segment.length > 0);
+		// Skip non-nested paths (single-segment routes) while allowing
+		// nested provider endpoints such as /{id}/v1/accounts.
 		if (normalizedPathSegments.length <= 1) {
 			continue;
 		}

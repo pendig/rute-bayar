@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "site/**"
+      - ".github/workflows/site-pages.yml"
   workflow_dispatch:
 
 permissions:

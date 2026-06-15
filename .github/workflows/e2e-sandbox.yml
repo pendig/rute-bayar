@@ -22,6 +22,7 @@ on:
       - "scripts/**"
       - "go.mod"
       - "go.sum"
+      - ".github/workflows/e2e-sandbox.yml"
 
 permissions:
   contents: read
