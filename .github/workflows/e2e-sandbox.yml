@@ -16,6 +16,12 @@ on:
   pull_request:
     branches:
       - main
+    paths:
+      - "cmd/**"
+      - "internal/**"
+      - "scripts/**"
+      - "go.mod"
+      - "go.sum"
 
 permissions:
   contents: read
